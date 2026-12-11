@@ -1,10 +1,12 @@
 name = "kitsu"
 title = "Kitsu"
-version = "1.2.10-dev"
+version = "1.2.10-dev.1"
 client_dir = "ayon_kitsu"
 
 services = {
-    "processor": {"image": f"ynput/ayon-kitsu-processor:{version}"},
+    "processor": {
+        "image": f"ghcr.io/jasonknuttall-ops/ayon-kitsu-processor:{version}"
+    },
 }
 
 ayon_required_addons = {
