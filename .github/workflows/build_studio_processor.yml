@@ -1,0 +1,37 @@
+name: Build Studio Kitsu Processor
+
+on:
+  push:
+    branches:
+      - studio/kitsu-reparent-testing
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build and publish custom processor
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build processor image
+        run: |
+          docker build \
+            -t ghcr.io/jasonknuttall-ops/ayon-kitsu-processor:1.2.10-dev.1 \
+            -f services/processor/Dockerfile \
+            services/processor
+
+      - name: Publish processor image
+        run: |
+          docker push ghcr.io/jasonknuttall-ops/ayon-kitsu-processor:1.2.10-dev.1
